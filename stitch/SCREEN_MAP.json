@@ -1,0 +1,20 @@
+[
+  {
+    "screenId": "fe44af14023446258fd321a031c4fcff",
+    "name": "Gameplay - CircuitCourier Lite",
+    "type": "game",
+    "description": "Gameplay - CircuitCourier Lite screen",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "baaaddbf65044a06892f016b87a07da4",
+    "name": "Game Settings - CircuitCourier Lite",
+    "type": "settings",
+    "description": "Game Settings - CircuitCourier Lite screen",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

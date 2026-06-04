@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Configuration - Circuit Courier Lite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111225;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a494b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00dbe7;
+        }
+
+        /* Scanline effect */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 8px;
+            border-radius: 0;
+            background: #00dbe7;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(0, 219, 231, 0.8);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #3a494b;
+            border-radius: 0;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#e1e0fb",
+                        "inverse-primary": "#00696f",
+                        "on-tertiary-container": "#106f00",
+                        "on-error": "#690005",
+                        "on-primary": "#00363a",
+                        "surface-dim": "#111225",
+                        "secondary-container": "#ce5dff",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "tertiary-fixed": "#79ff5b",
+                        "primary": "#e1fdff",
+                        "on-tertiary-fixed": "#022100",
+                        "surface-container-low": "#191a2d",
+                        "surface-variant": "#323348",
+                        "surface-bright": "#37374d",
+                        "surface-container-highest": "#323348",
+                        "inverse-on-surface": "#2e2f43",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "on-primary-fixed": "#002022",
+                        "inverse-surface": "#e1e0fb",
+                        "secondary": "#ebb2ff",
+                        "on-background": "#e1e0fb",
+                        "outline": "#849495",
+                        "on-primary-container": "#006a71",
+                        "primary-container": "#00f2ff",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "surface": "#111225",
+                        "secondary-fixed": "#f8d8ff",
+                        "tertiary-container": "#34fc0d",
+                        "surface-container": "#1d1e32",
+                        "surface-tint": "#00dbe7",
+                        "surface-container-high": "#27283d",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#320047",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "primary-fixed": "#74f5ff",
+                        "on-secondary": "#520071",
+                        "tertiary": "#e4ffd6",
+                        "surface-container-lowest": "#0b0c1f",
+                        "outline-variant": "#3a494b",
+                        "on-tertiary": "#053900",
+                        "on-error-container": "#ffdad6",
+                        "background": "#111225",
+                        "on-secondary-container": "#480064",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "xl": "40px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "safe-area": "32px"
+                    },
+                    fontFamily: {
+                        "display-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "data-lg": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-rg": ["Sora"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-md": ["Sora"]
+                    },
+                    fontSize: {
+                        "display-lg-mobile": ["32px", { lineHeight: "40px", fontWeight: "800" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "data-lg": ["20px", { lineHeight: "28px", fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "16px", fontWeight: "700" }],
+                        "body-rg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "data-sm": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-rg min-h-screen flex items-center justify-center relative overflow-hidden selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Blurred Background simulating gameplay -->
+<div class="absolute inset-0 bg-cover bg-center z-0 blur-md scale-105" data-alt="A highly stylized, fast-paced cyberpunk cityscape rushing past in a blur. Neon lights in cyan and magenta streak across the dark, high-contrast background, simulating motion at high speeds. The aesthetic is heavily synthwave-inspired, featuring glowing circuitry patterns and light pipes against a dark, industrial void. It feels like the interior of a massive supercomputer or a futuristic racing track." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoFlxK2THWRu_HcV-TYenxhI5sA4RBFDKSKaKVnyB0cjtRZbpxF3nwUJvbjfBQyQEg6L9q7YcfpGz9DlEEywx53mFyRzjO-6I2Zf8vx-uCrgZNbgqIWj9ZfoGc7wz5RtaI8h5oZWBaqM6PCObEn2NdTbSaZH_gtM9AlXPuiSCNZsAWInchelsduiklQ4copKNdzCDIXckR4howqAc__bSmDcFGTuPg6f7AW-ZejnUDVGIqhs5bcDrLBxyghp-lboKx0Ku6oe36W5c');">
+<div class="absolute inset-0 bg-surface/60 mix-blend-multiply"></div>
+</div>
+<!-- Main Overlay Container -->
+<main class="relative z-10 w-full max-w-[480px] p-gutter md:p-lg flex flex-col gap-lg">
+<!-- Header -->
+<div class="text-center space-y-sm">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed-dim tracking-tighter uppercase drop-shadow-[0_0_15px_rgba(0,219,231,0.5)]">
+                System Config
+            </h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm align-middle mr-1" data-icon="settings">settings</span>
+                CircuitCourier Lite v1.0
+            </p>
+</div>
+<!-- Settings Panel -->
+<div class="bg-surface-container-high/80 backdrop-blur-xl border border-outline-variant/50 p-lg relative overflow-hidden shadow-[0_0_30px_rgba(206,93,255,0.1)] transition-all duration-300 hover:border-primary/50 group">
+<div class="absolute inset-0 scanlines opacity-10"></div>
+<div class="relative z-10 flex flex-col gap-xl">
+<!-- Difficulty Slider -->
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<label class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider">Difficulty Output</label>
+<span class="font-data-lg text-data-lg text-primary-fixed-dim" id="diff-value">Courier</span>
+</div>
+<input aria-label="Difficulty" class="w-full" id="difficulty-slider" max="3" min="1" type="range" value="2"/>
+<div class="flex justify-between text-on-surface-variant font-data-sm text-[10px] uppercase">
+<span>Novice</span>
+<span>Courier</span>
+<span class="text-error">Overload</span>
+</div>
+</div>
+<!-- Speed Toggle -->
+<div class="flex items-center justify-between">
+<label class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider">Hyper-Speed Mode</label>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-none peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-gray-300 after:border after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed-dim peer-checked:shadow-[0_0_10px_rgba(0,219,231,0.5)]"></div>
+</label>
+</div>
+<!-- Volume Control -->
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<label class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider">Audio Gain</label>
+<span class="font-data-lg text-data-lg text-primary-fixed-dim" id="vol-value">80%</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="volume_mute">volume_mute</span>
+<input aria-label="Volume" class="flex-1" id="volume-slider" max="100" min="0" type="range" value="80"/>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm drop-shadow-[0_0_5px_rgba(0,219,231,0.8)]" data-icon="volume_up">volume_up</span>
+</div>
+</div>
+<!-- Controls Help -->
+<div class="border-t border-outline-variant/30 pt-md mt-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-md">Input Manifest</h3>
+<div class="grid grid-cols-2 gap-sm font-data-sm text-data-sm">
+<div class="flex items-center gap-2">
+<kbd class="bg-surface-dim border border-outline-variant px-2 py-1 text-primary-fixed-dim min-w-[32px] text-center">SPC</kbd>
+<span class="text-on-surface text-xs">Junction</span>
+</div>
+<div class="flex items-center gap-2">
+<kbd class="bg-surface-dim border border-outline-variant px-2 py-1 text-primary-fixed-dim min-w-[32px] text-center">P</kbd>
+<span class="text-on-surface text-xs">Pause</span>
+</div>
+<div class="flex items-center gap-2 col-span-2">
+<kbd class="bg-surface-dim border border-outline-variant px-2 py-1 text-error min-w-[32px] text-center">R</kbd>
+<span class="text-on-surface text-xs">Emergency Restart</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-sm">
+<button class="w-full bg-[#0a0b1e] border-2 border-primary-fixed-dim text-primary-fixed-dim font-data-lg text-data-lg uppercase py-md px-lg transition-all duration-300 hover:bg-primary-fixed-dim hover:text-on-primary-fixed hover:shadow-[0_0_20px_rgba(0,219,231,0.6)] focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim focus:ring-offset-2 focus:ring-offset-surface">
+                Save Preferences
+            </button>
+<button class="w-full bg-transparent border border-outline-variant/50 text-on-surface-variant font-data-sm text-data-sm uppercase py-sm px-lg transition-all duration-300 hover:border-secondary-fixed-dim hover:text-secondary-fixed-dim hover:shadow-[0_0_10px_rgba(206,93,255,0.3)] focus:outline-none">
+                Return to Game
+            </button>
+</div>
+</main>
+<script>
+        // Micro-interactions for sliders
+        const diffSlider = document.getElementById('difficulty-slider');
+        const diffValue = document.getElementById('diff-value');
+        const diffLabels = ['Novice', 'Courier', 'Overload'];
+
+        diffSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            diffValue.textContent = diffLabels[val - 1];
+            if (val === 3) {
+                diffValue.classList.remove('text-primary-fixed-dim');
+                diffValue.classList.add('text-error', 'animate-pulse');
+            } else {
+                diffValue.classList.add('text-primary-fixed-dim');
+                diffValue.classList.remove('text-error', 'animate-pulse');
+            }
+        });
+
+        const volSlider = document.getElementById('volume-slider');
+        const volValue = document.getElementById('vol-value');
+
+        volSlider.addEventListener('input', (e) => {
+            volValue.textContent = `${e.target.value}%`;
+        });
+    </script>
+</body></html>

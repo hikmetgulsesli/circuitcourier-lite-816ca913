@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "fe44af14023446258fd321a031c4fcff",
+    "title": "Gameplay - CircuitCourier Lite",
+    "htmlFile": "fe44af14023446258fd321a031c4fcff.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2RhZWEzOTIzZDJkMDQ5MWZiMzVjYWZhNmU4ZTMwN2Q3EgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhMzNjAwNjg4NzAzODY1MDc0MjQ1&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/circuitcourier-lite-816ca913/stitch/fe44af14023446258fd321a031c4fcff.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "baaaddbf65044a06892f016b87a07da4",
+    "title": "Game Settings - CircuitCourier Lite",
+    "htmlFile": "baaaddbf65044a06892f016b87a07da4.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2Q1YjYzYzQ2MmE2ZDQxZTdhYmVmYjM3ZmZhZTgzNjE3EgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhMzNjAwNjg4NzAzODY1MDc0MjQ1&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/circuitcourier-lite-816ca913/stitch/baaaddbf65044a06892f016b87a07da4.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

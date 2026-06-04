@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CircuitCourier Lite - Playfield</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e1e0fb",
+                        "inverse-primary": "#00696f",
+                        "on-tertiary-container": "#106f00",
+                        "on-error": "#690005",
+                        "on-primary": "#00363a",
+                        "surface-dim": "#111225",
+                        "secondary-container": "#ce5dff",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "tertiary-fixed": "#79ff5b",
+                        "primary": "#e1fdff",
+                        "on-tertiary-fixed": "#022100",
+                        "surface-container-low": "#191a2d",
+                        "surface-variant": "#323348",
+                        "surface-bright": "#37374d",
+                        "surface-container-highest": "#323348",
+                        "inverse-on-surface": "#2e2f43",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "on-primary-fixed": "#002022",
+                        "inverse-surface": "#e1e0fb",
+                        "secondary": "#ebb2ff",
+                        "on-background": "#e1e0fb",
+                        "outline": "#849495",
+                        "on-primary-container": "#006a71",
+                        "primary-container": "#00f2ff",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "surface": "#111225",
+                        "secondary-fixed": "#f8d8ff",
+                        "tertiary-container": "#34fc0d",
+                        "surface-container": "#1d1e32",
+                        "surface-tint": "#00dbe7",
+                        "surface-container-high": "#27283d",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#320047",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "primary-fixed": "#74f5ff",
+                        "on-secondary": "#520071",
+                        "tertiary": "#e4ffd6",
+                        "surface-container-lowest": "#0b0c1f",
+                        "outline-variant": "#3a494b",
+                        "on-tertiary": "#053900",
+                        "on-error-container": "#ffdad6",
+                        "background": "#111225",
+                        "on-secondary-container": "#480064",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xl": "40px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "safe-area": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "data-lg": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-rg": ["Sora"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-md": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "body-rg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .scanline-overlay {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px theme('colors.primary-fixed-dim');
+        }
+        .neon-glow-secondary {
+            box-shadow: 0 0 15px theme('colors.secondary-fixed-dim');
+        }
+        .circuit-bg {
+            background-image: 
+                radial-gradient(circle at 50% 50%, theme('colors.surface-container-high') 0%, theme('colors.surface') 100%),
+                linear-gradient(theme('colors.surface-container') 1px, transparent 1px),
+                linear-gradient(90deg, theme('colors.surface-container') 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+        
+        @keyframes movePacketH {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(200px); }
+        }
+        @keyframes movePacketV {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(200px); }
+        }
+        .animate-packet-h { animation: movePacketH 2s linear infinite; }
+        .animate-packet-v { animation: movePacketV 3s linear infinite; }
+        
+        .pulse-overload {
+            animation: pulseOverload 1.5s infinite;
+        }
+        @keyframes pulseOverload {
+            0% { box-shadow: 0 0 5px theme('colors.error'); }
+            50% { box-shadow: 0 0 20px theme('colors.error'); }
+            100% { box-shadow: 0 0 5px theme('colors.error'); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden flex flex-col font-body-rg text-body-rg relative circuit-bg">
+<!-- Scanline Overlay -->
+<div class="absolute inset-0 scanline-overlay z-50"></div>
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-lg dark:bg-surface/80 docked full-width top-0 border-b border-outline-variant/30 shadow-[0_0_20px_rgba(0,219,231,0.2)] flex justify-between items-center w-full px-gutter h-20 z-40 relative">
+<div class="flex items-center gap-4">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter uppercase dark:text-primary-fixed-dim">
+                CIRCUIT_COURIER_LITE
+            </h1>
+</div>
+<!-- HUD Stats -->
+<div class="hidden md:flex items-center gap-8">
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Score</span>
+<span class="font-data-lg text-data-lg text-primary-fixed-dim neon-glow-primary px-2 rounded">12,450</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Combo</span>
+<span class="font-data-lg text-data-lg text-secondary-fixed-dim neon-glow-secondary px-2 rounded">x5</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Level</span>
+<span class="font-data-lg text-data-lg text-tertiary-fixed-dim px-2 rounded">04</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Lives</span>
+<div class="flex gap-1 mt-1 text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim hover:text-primary hover:shadow-[0_0_10px_rgba(0,219,231,0.5)] transition-all p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">pause_circle</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:shadow-[0_0_10px_rgba(0,219,231,0.5)] transition-all p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-primary hidden sm:block">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:shadow-[0_0_10px_rgba(0,219,231,0.5)] transition-all p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-primary hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Main Playfield -->
+<main class="flex-1 relative overflow-hidden z-10">
+<!-- Grid/Lanes Canvas -->
+<div class="absolute inset-0 flex items-center justify-center p-8">
+<!-- Central Node -->
+<div class="absolute w-24 h-24 rounded-full border-4 border-primary-fixed-dim neon-glow-primary bg-surface-dim flex items-center justify-center z-20 shadow-[0_0_30px_rgba(0,219,231,0.5)]">
+<div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+</div>
+<!-- Horizontal Lane (Active) -->
+<div class="absolute w-full h-4 bg-surface-container-low flex items-center z-10">
+<div class="w-full h-1 bg-primary-fixed-dim neon-glow-primary opacity-80"></div>
+<!-- Packet -->
+<div class="absolute left-1/4 w-3 h-3 bg-secondary-fixed-dim rounded-full neon-glow-secondary animate-packet-h"></div>
+<!-- Nodes -->
+<div class="absolute left-1/4 w-6 h-6 rounded-full border-2 border-primary-fixed-dim bg-surface -mt-1 flex items-center justify-center"><div class="w-2 h-2 bg-primary rounded-full"></div></div>
+<div class="absolute right-1/4 w-6 h-6 rounded-full border-2 border-primary-fixed-dim bg-surface -mt-1 flex items-center justify-center"><div class="w-2 h-2 bg-primary rounded-full"></div></div>
+</div>
+<!-- Vertical Lane (Active) -->
+<div class="absolute h-full w-4 bg-surface-container-low flex flex-col justify-center z-10">
+<div class="h-full w-1 bg-secondary-fixed-dim neon-glow-secondary opacity-80 ml-[6px]"></div>
+<!-- Packet -->
+<div class="absolute top-1/4 left-0.5 w-3 h-3 bg-primary-fixed-dim rounded-full neon-glow-primary animate-packet-v"></div>
+<!-- Nodes -->
+<div class="absolute top-1/4 -ml-1 w-6 h-6 rounded-full border-2 border-secondary-fixed-dim bg-surface flex items-center justify-center"><div class="w-2 h-2 bg-secondary rounded-full"></div></div>
+<div class="absolute bottom-1/4 -ml-1 w-6 h-6 rounded-full border-2 border-secondary-fixed-dim bg-surface flex items-center justify-center"><div class="w-2 h-2 bg-secondary rounded-full"></div></div>
+</div>
+<!-- Diagonal Lane (Idle) -->
+<div class="absolute w-[120%] h-2 bg-surface-container-highest rotate-45 flex items-center z-0 opacity-50">
+<div class="w-full h-0.5 bg-outline-variant"></div>
+<div class="absolute left-1/3 w-4 h-4 rounded-full border border-outline-variant bg-surface -mt-1"></div>
+</div>
+<!-- Diagonal Lane 2 (Idle) -->
+<div class="absolute w-[120%] h-2 bg-surface-container-highest -rotate-45 flex items-center z-0 opacity-50">
+<div class="w-full h-0.5 bg-outline-variant"></div>
+</div>
+</div>
+<!-- Floating Controls Panel -->
+<div class="absolute bottom-safe-area right-safe-area md:bottom-12 md:right-12 z-30 w-64">
+<div class="bg-[rgba(16,18,45,0.8)] backdrop-blur-md border border-outline-variant/50 p-6 rounded-none shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-widest border-b border-outline-variant/30 pb-2">COMMAND_DECK</h2>
+<div class="flex flex-col gap-3">
+<button class="bg-[#0a0b1e] border-2 border-primary-fixed-dim text-primary-fixed-dim font-data-sm text-data-sm py-2 px-4 hover:bg-primary-fixed-dim hover:text-[#0a0b1e] hover:shadow-[0_0_15px_rgba(0,219,231,0.8)] transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-sm group-hover:text-[#0a0b1e]">play_arrow</span>
+                        RESUME_LINK
+                    </button>
+<button class="bg-[#0a0b1e] border border-outline-variant text-on-surface-variant font-data-sm text-data-sm py-2 px-4 hover:border-secondary-fixed-dim hover:text-secondary-fixed-dim hover:shadow-[0_0_10px_rgba(235,178,255,0.3)] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">restart_alt</span>
+                        REBOOT_SYSTEM
+                    </button>
+</div>
+</div>
+</div>
+<!-- Overload Warning Overlay (Subtle) -->
+<div class="absolute bottom-1/4 left-8 z-20 flex flex-col gap-2">
+<div class="bg-error/10 border border-error/50 px-3 py-1 text-error font-label-caps text-label-caps pulse-overload flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">warning</span>
+                 SECTOR_7_OVERLOAD
+             </div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container-highest/60 backdrop-blur-xl dark:bg-surface-container-highest/60 docked full-width bottom-0 border-t border-secondary/30 shadow-[0_-10px_30px_rgba(206,93,255,0.15)] fixed left-0 w-full z-50 flex justify-around items-center h-24 px-md pb-safe">
+<!-- COURIER_HUD (Active) -->
+<button class="flex flex-col items-center justify-center text-primary bg-primary/10 rounded-none p-2 border-t-2 border-primary shadow-[0_0_15px_rgba(0,219,231,0.3)] flex-1 h-full">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-label-caps text-label-caps">HUD</span>
+</button>
+<!-- COMBO_METER -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 hover:text-secondary transition-opacity flex-1 h-full">
+<span class="material-symbols-outlined mb-1">bolt</span>
+<span class="font-label-caps text-label-caps">COMBO</span>
+</button>
+<!-- OVERLOAD -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 hover:text-secondary transition-opacity flex-1 h-full">
+<span class="material-symbols-outlined mb-1">speed</span>
+<span class="font-label-caps text-label-caps">LOAD</span>
+</button>
+<!-- STATUS -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 hover:text-secondary transition-opacity flex-1 h-full">
+<span class="material-symbols-outlined mb-1">monitor_heart</span>
+<span class="font-label-caps text-label-caps">STAT</span>
+</button>
+</nav>
+</body></html>
